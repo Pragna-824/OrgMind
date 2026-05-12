@@ -1,111 +1,118 @@
-# 🧠 Chatbot Using RAG and LangChain
+# OrgMind - Internal Knowledge Chatbot
 
-A Streamlit-based chatbot powered by Retrieval-Augmented Generation (RAG) and OpenAI. Upload your PDFs and chat with them! This app leverages LangChain, FAISS, and OpenAI’s GPT models to extract and query document content with metadata-aware answers.
-
-![App Screenshot](thumbnail.webp)
+A RAG-based chatbot that enables employees to query organization-specific knowledge from internal documents. Built with LangChain, FAISS, OpenAI, and Streamlit.
 
 ---
 
-## 🔧 Features
+## Overview
 
-* 🔍 **Upload multiple PDFs** and query across all of them
-* 📄 **Metadata-rich answers** with filename and page references
-* 🧠 Uses **LangChain + FAISS** for semantic search
-* 🤖 **Streamlit Chat UI** for natural conversation
-* 💾 **OpenAI API support** with streaming responses
+OrgMind allows users to upload internal PDF documents and ask questions about their content. The system retrieves relevant information using semantic search and generates accurate, context-aware answers grounded in the uploaded documents. Every answer includes the source filename and page number for easy verification.
 
 ---
 
-## 📁 Project Structure
+## Workflow
+
+Document upload → Text chunking → Embedding → FAISS vector store indexing → Semantic retrieval → LLM-grounded response
+
+---
+
+## Project Structure
 
 ```
-.
+OrgMind/
+├── app.py               # Main Streamlit application
+├── brain.py             # PDF parsing, chunking, embedding, and vector index logic
+├── requirements.txt     # Python dependencies
+├── .env                 # Environment variables (OpenAI API key)
 ├── .gitignore
-├── LICENSE
-├── README.md             # ← You're reading it
-├── app.py                # Main Streamlit app
-├── brain.py              # PDF parsing and vector index logic
-├── compare medium.gif    # Optional UI illustration
-├── requirements.txt      # Python dependencies
-└── thumbnail.webp        # Preview image
+└── README.md
 ```
 
 ---
 
-## 🚀 Getting Started
+## Tech Stack
 
-### 1. Clone the Repository
+- **Language:** Python
+- **Framework:** Streamlit
+- **LLM:** OpenAI GPT-3.5-turbo
+- **Embeddings:** OpenAI Embeddings
+- **Vector Store:** FAISS
+- **RAG Framework:** LangChain
+
+---
+
+## Features
+
+- Upload multiple PDF documents at once
+- Semantic search across all uploaded documents
+- Context-aware answers grounded in document content
+- Source citation with filename and page number in every response
+- Clean chat interface with conversation history
+
+---
+
+## How to Run
+
+**1. Clone the repository**
 
 ```bash
-git clone https://github.com/aimaster-dev/chatbot-using-rag-and-langchain.git
-cd chatbot-using-rag-and-langchain
+git clone https://github.com/Pragna-824/OrgMind.git
+cd OrgMind
 ```
 
-### 2. Install Dependencies
+**2. Install dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Set OpenAI API Key
+**3. Add your OpenAI API key**
 
-Create a `.streamlit/secrets.toml` file with:
+Create a `.env` file in the project root:
 
-```toml
-OPENAI_API_KEY = "your-openai-key"
+```
+OPENAI_API_KEY=your-openai-api-key-here
 ```
 
-Or export it via environment variable:
-
-```bash
-export OPENAI_API_KEY="your-openai-key"
-```
-
-### 4. Run the App
+**4. Run the application**
 
 ```bash
 streamlit run app.py
 ```
 
----
+**5. Open in browser**
 
-## 📚 How It Works
-
-1. **Upload PDFs** via the UI
-2. Each PDF is parsed using `PyPDF2` and chunked via LangChain’s `RecursiveCharacterTextSplitter`
-3. Chunks are embedded using OpenAI Embeddings
-4. Stored in a FAISS vector store for semantic similarity search
-5. Queries are matched to top PDF chunks and passed to ChatGPT with context
-6. Answers include **file name** and **page number** metadata for citation
+```
+http://localhost:8501
+```
 
 ---
 
-## 🛠️ Tech Stack
+## Usage
 
-* [Streamlit](https://streamlit.io/) – UI framework
-* [LangChain](https://www.langchain.com/) – PDF chunking and retrieval
-* [FAISS](https://github.com/facebookresearch/faiss) – Vector search backend
-* [OpenAI GPT](https://platform.openai.com/docs) – LLM-based answer generation
-* [PyPDF2](https://pypi.org/project/pypdf/) – PDF parsing
-
----
-
-## ✅ Example Prompt
-
-> "What are the main points from the introduction?"
-
-> Answer: The introduction highlights... **(example.pdf, page 1)**
+1. Upload one or more PDF files using the file uploader
+2. Wait for the documents to be processed and indexed
+3. Type your question in the chat input
+4. Get answers with source filename and page number references
 
 ---
 
-## 📄 License
+## Requirements
 
-This project is licensed under the [MIT License](LICENSE).
+- Python 3.9 or higher
+- OpenAI API key (get one at https://platform.openai.com/api-keys)
+- Internet connection for OpenAI API calls
+
+---
+
+## Author
+
+**Deva Pragna Mankena**
+- GitHub: [github.com/devapragna](https://github.com/Pragna-824)
+- LinkedIn: [linkedin.com/in/deva-pragna-mankena](https://linkedin.com/in/deva-pragna-mankena)
 
 ---
 
-## 📬 Contact
+## License
 
-Made with ❤️ by [aimaster-dev](https://github.com/aimaster-dev). Contributions welcome!
-
----
+This project is open source and available under the [MIT License](LICENSE).
